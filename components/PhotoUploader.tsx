@@ -86,7 +86,7 @@ export default function PhotoUploader({ photos, onChange, bucket, maxPhotos = 8,
               alt=""
               className="h-24 w-24 rounded-xl border-[1.5px] border-line object-cover"
             />
-            {cropAspect && (
+            {cropAspect && photo.previewUrl.startsWith("blob:") && (
               <button
                 type="button"
                 onClick={() => setCropping(photo)}

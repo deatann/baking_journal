@@ -43,3 +43,11 @@ export function readRecipeDraft(): { values: any; sourceImagePath: string | null
 export function clearRecipeDraft() {
   sessionStorage.removeItem(DRAFT_KEY);
 }
+
+/** "Turn into recipe" from an idea: prefill the new-recipe form with the title and description (as notes). */
+export function saveIdeaAsRecipeDraft(title: string, description: string) {
+  sessionStorage.setItem(
+    DRAFT_KEY,
+    JSON.stringify({ values: { title, notes: description }, sourceImagePath: null }),
+  );
+}

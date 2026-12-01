@@ -38,14 +38,17 @@ function NewRecipeForm() {
   const [initial, setInitial] = useState<RecipeFormValues>(EMPTY);
   const [sourceImagePath, setSourceImagePath] = useState<string | null>(null);
   const [fromDraft, setFromDraft] = useState(false);
+  const [fromIdea, setFromIdea] = useState(false);
   const [ready, setReady] = useState(false);
 
   // Support arriving here from the Scan or Import-from-text flow with
   // prefilled data left in sessionStorage.
   useEffect(() => {
-    if (searchParams.get("fromScan") === "1") {
+    const isIdea = searchParams.get("fromIdea") === "1";
+    if (searchParams.get("fromScan") === "1" || isIdea) {
       const draft = readRecipeDraft();
       if (draft) {
+        setFromIdea(isIdea);
         setInitial({ ...EMPTY, ...draft.values });
         setSourceImagePath(draft.sourceImagePath ?? null);
         setFromDraft(true);
@@ -93,8 +96,8 @@ function NewRecipeForm() {
   return (
     <div className="max-w-2xl">
       <PageHeader
-        title={fromDraft ? "Review & save" : "New recipe"}
-        hand={fromDraft ? "almost in the book" : "write it down"}
+        title={fromDraft && !fromIdea ? "Review & save" : "New recipe"}
+        hand={fromIdea ? "from your idea" : fromDraft ? "almost in the book" : "write it down"}
       />
       {ready && (
         <RecipeForm
@@ -103,7 +106,7 @@ function NewRecipeForm() {
           submitLabel="Save recipe"
           onSubmit={handleSubmit}
           extraTopContent={
-            fromDraft ? (
+            fromDraft && !fromIdea ? (
               <div className="rounded-2xl border-2 border-butter-300 bg-butter-100 px-3.5 py-2.5 text-[13px] font-bold text-crust-700">
                 Filled in by AI. Check the quantities and steps before saving.
               </div>

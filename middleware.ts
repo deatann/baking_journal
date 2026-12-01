@@ -2,7 +2,7 @@ import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
 // Guests can browse everything except the pages that create or change things.
-const LOGIN_ONLY = [/^\/import(\/|$)/, /^\/scan(\/|$)/, /^\/recipes\/new(\/|$)/, /^\/journal\/new(\/|$)/];
+const LOGIN_ONLY = [/^\/import(\/|$)/, /^\/scan(\/|$)/, /^\/recipes\/new(\/|$)/, /^\/recipes\/ideas\/new(\/|$)/, /^\/journal\/new(\/|$)/];
 
 export async function middleware(request: NextRequest) {
   let response = NextResponse.next({ request: { headers: request.headers } });

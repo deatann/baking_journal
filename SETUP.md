@@ -90,3 +90,10 @@ Complex bakes can split ingredients and steps into components ("Cake", "Frosting
 ## Cropping photos (optional)
 
 Cover photos and bake photos upload as before. Each has an optional "Crop" button that opens a fixed-frame crop screen (4:3 for covers, 3:4 for bake photos). Cropping uploads a new file and replaces the old one in the form. Bake photos can be cropped while logging a bake. Run `npm install` after pulling (adds `react-easy-crop`).
+
+## Recipe ideas
+
+The Recipes page has a "Recipes | Ideas" switch. An idea is a title, a description and up to 4 photos. Each idea has its own "Share on the guest page" switch (off by default). Ideas are kept out of search engines (noindex, not in the sitemap).
+
+1. **Before deploying**, run `supabase/migration_ideas.sql` in the Supabase SQL editor (after the two earlier migrations). It adds the `ideas` table, a private `idea-photos` bucket, and the guest-read rules. The `tags` column is a placeholder for a future "tried / not tried" tag.
+2. "Turn into recipe" opens the new-recipe form with the idea's title and description (as notes). Photos stay with the idea.

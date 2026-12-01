@@ -16,6 +16,7 @@ export interface ShellMe {
 const ADD_OPTIONS = [
   { href: "/import", icon: "📝", title: "Text", hint: "Paste a recipe text", bg: "bg-butter-300" },
   { href: "/scan", icon: "📷", title: "Scan", hint: "Photo or screenshots of a recipe", bg: "bg-sage-100" },
+  { href: "/recipes/ideas/new", icon: "💡", title: "Idea", hint: "Save a recipe idea to try", bg: "bg-sky-100" },
   { href: "/journal/new", icon: "🥐", title: "Log bake", hint: "Record what you baked today", bg: "bg-peach-100" },
 ];
 
@@ -36,8 +37,10 @@ export default function AppShell({ me, children }: { me: ShellMe | null; childre
     pathname.startsWith("/import") ||
     pathname.startsWith("/scan") ||
     pathname === "/journal/new" ||
-    pathname === "/recipes/new");
-  const recipesActive = pathname.startsWith("/recipes") && pathname !== "/recipes/new";
+    pathname === "/recipes/new" ||
+    pathname === "/recipes/ideas/new");
+  const recipesActive =
+    pathname.startsWith("/recipes") && pathname !== "/recipes/new" && pathname !== "/recipes/ideas/new";
   const journalActive = pathname.startsWith("/journal") && pathname !== "/journal/new";
 
   // Phone: the floating chibi hides while scrolling down and returns on scroll up / at the top.

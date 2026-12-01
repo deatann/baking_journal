@@ -57,3 +57,17 @@ export interface Profile {
   avatar_path: string | null;
   updated_at: string;
 }
+
+export interface Idea {
+  id: string;
+  user_id: string;
+  title: string;
+  description: string;
+  photo_paths: string[];
+  tags: string[]; // placeholder for later ("tried" / "not tried")
+  is_public: boolean;
+  created_at: string;
+  updated_at: string;
+}
+
+export const IDEA_MAX_PHOTOS = 4;

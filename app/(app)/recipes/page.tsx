@@ -5,6 +5,7 @@ import { coverUrl } from "@/lib/covers";
 import PageHeader from "@/components/PageHeader";
 import EmptyState from "@/components/EmptyState";
 import RecipesBrowser from "./RecipesBrowser";
+import RecipesTabs from "@/components/RecipesTabs";
 
 export const dynamic = "force-dynamic";
 
@@ -36,6 +37,7 @@ export default async function RecipesPage() {
   return (
     <div>
       <PageHeader title="Our Recipes" hand="what's baking today?" />
+      <RecipesTabs active="recipes" />
       {recipes.length === 0 ? (
         <EmptyState
           title={isGuest ? "Nothing shared yet" : "No recipes yet"}
